@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New Year Countdown</title>
+
+<style>
+/* ====== PREMIUM BACKGROUND ====== */
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow: hidden;
+    background: linear-gradient(270deg, #0f2027, #203a43, #2c5364);
+    background-size: 600% 600%;
+    animation: gradientMove 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ====== GLASS CARD ====== */
+.container {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 40px 50px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.names {
+    font-size: 17px;
+    margin-bottom: 25px;
+    color: #ffd700;
+}
+
+.countdown {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+}
+
+.box {
+    background: rgba(255,255,255,0.15);
+    padding: 18px;
+    border-radius: 14px;
+    min-width: 95px;
+}
+
+.box h2 {
+    font-size: 36px;
+    margin: 0;
+}
+
+.box p {
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+
+#message {
+    margin-top: 30px;
+    font-size: 38px;
+    color: #ffeb3b;
+}
+
+/* ====== FIREWORKS CANVAS ====== */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+    <h1>🎉 New Year Countdown 🎉</h1>
+    <div class="names" id="names"></div>
+
+    <div class="countdown" id="countdown">
+        <div class="box"><h2 id="days">0</h2><p>Days</p></div>
+        <div class="box"><h2 id="hours">0</h2><p>Hours</p></div>
+        <div class="box"><h2 id="minutes">0</h2><p>Minutes</p></div>
+        <div class="box"><h2 id="seconds">0</h2><p>Seconds</p></div>
+    </div>
+
+    <div id="message"></div>
+</div>
+
+<script>
+/* ====== NAME INPUT ====== */
+const viewerName = prompt("Enter your name:");
+const creatorName = "Saksham kumar pandey"; // 👈 apna naam yahin change karo
+
+document.getElementById("names").innerHTML =
+    `Welcome <b>${viewerName || "Friend"}</b> | Created by <b>${creatorName}</b>`;
+
+/* ====== COUNTDOWN LOGIC ====== */
+const newYearDate = new Date("January 1, 2026 00:00:00").getTime();
+
+const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const diff = newYearDate - now;
+
+    if (diff <= 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").style.display = "none";
+        document.getElementById("message").innerHTML =
+            `🎆 Happy New Year ${viewerName || "Friend"} 🎆`;
+        startFireworks();
+    } else {
+        document.getElementById("days").innerText =
+            Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").innerText =
+            Math.floor((diff / (1000 * 60 * 60)) % 24);
+        document.getElementById("minutes").innerText =
+            Math.floor((diff / (1000 * 60)) % 60);
+        document.getElementById("seconds").innerText =
+            Math.floor((diff / 1000) % 60);
+    }
+}, 1000);
+
+/* ====== FIREWORKS EFFECT ====== */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function startFireworks() {
+    setInterval(() => {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        for (let i = 0; i < 60; i++) {
+            ctx.beginPath();
+            ctx.arc(x, y, Math.random() * 3, 0, Math.PI * 2);
+            ctx.fillStyle = `hsl(${Math.random() * 360},100%,60%)`;
+            ctx.fill();
+        }
+    }, 300);
+}
+</script>
+
+</body>
+</html>
